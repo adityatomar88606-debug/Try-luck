@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>HTML</title>
+  
+  <!-- HTML -->
+  
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <p><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Try Your Luck 💖</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9acb,#ffc1dc);
+font-family:Arial,sans-serif;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+text-align:center;
+width:330px;
+}
+
+h1{
+color:#ff2f7f;
+}
+
+.options{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-bottom:20px;
+}
+
+.option{
+background:#ffe1ef;
+padding:15px;
+border-radius:15px;
+font-weight:bold;
+color:#d81b60;
+box-shadow:0 2px 8px rgba(0,0,0,0.2);
+transition:0.2s;
+}
+
+.active{
+background:#ff4f9a;
+color:white;
+transform:scale(1.15);
+box-shadow:0 0 15px #ff4f9a;
+}
+
+.blur{
+filter:blur(2px);
+}
+
+button{
+background:#ff4f9a;
+border:none;
+color:white;
+padding:12px 25px;
+font-size:16px;
+border-radius:25px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e84386;
+}
+
+.result{
+display:none;
+margin-top:20px;
+}
+
+.gif{
+width:130px;
+margin:10px auto;
+}
+
+.finalText{
+font-size:22px;
+font-weight:bold;
+color:#ff2f7f;
+margin-top:10px;
+}
+
+.msg{
+margin-top:15px;
+font-size:14px;
+color:#444;
+line-height:1.5;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Try Your Luck 🍀</h1>
+
+<div class="options" id="optionsBox">
+
+<div class="option">Sweet</div>
+<div class="option">Chole Bhature</div>
+<div class="option">Kuttys Dosa</div>
+<div class="option">Your Wish</div>
+
+</div>
+
+<button id="startBtn">Start 💖</button>
+
+<div class="result" id="resultBox">
+
+<img class="gif" id="gif" 
+src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+
+<div class="finalText" id="finalText"></div>
+
+<div class="msg" id="msgText"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const options=[
+"Sweet",
+"Chole Bhature",
+"Kuttys Dosa",
+"Your Wish"
+];
+
+const startBtn=document.getElementById("startBtn");
+const optionDivs=document.querySelectorAll(".option");
+
+const resultBox=document.getElementById("resultBox");
+const finalText=document.getElementById("finalText");
+const msgText=document.getElementById("msgText");
+const gif=document.getElementById("gif");
+
+let index=0;
+
+startBtn.addEventListener("click",()=>{
+
+startBtn.style.display="none";
+resultBox.style.display="block";
+
+finalText.innerText="Shuffling... 🎰";
+msgText.innerText="";
+
+gif.src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+
+// Blur start
+optionDivs.forEach(d=>d.classList.add("blur"));
+
+let speed=80;
+let rounds=0;
+
+const shuffle=setInterval(()=>{
+
+optionDivs.forEach(d=>d.classList.remove("active"));
+
+optionDivs[index].classList.add("active");
+
+index=(index+1)%optionDivs.length;
+
+rounds++;
+
+if(rounds>25){
+
+speed+=20;
+clearInterval(shuffle);
+
+slowDown();
+
+}
+
+},speed);
+
+function slowDown(){
+
+let slow=setInterval(()=>{
+
+optionDivs.forEach(d=>d.classList.remove("active"));
+
+optionDivs[index].classList.add("active");
+
+index=(index+1)%optionDivs.length;
+
+speed+=25;
+
+if(speed>350){
+
+clearInterval(slow);
+
+finish();
+
+}
+
+},speed);
+
+}
+
+function finish(){
+
+optionDivs.forEach(d=>d.classList.remove("blur"));
+
+const finalIndex=Math.floor(Math.random()*options.length);
+
+optionDivs.forEach(d=>d.classList.remove("active"));
+
+optionDivs[finalIndex].classList.add("active");
+
+gif.src="https://media.giphy.com/media/26tPplGWjN0xLybiU/giphy.gif";
+
+finalText.innerText="🎉 You Got: "+options[finalIndex]+" 😍";
+
+msgText.innerText=
+"Sorry Gayatri 💖, main thoda rude ho jata hu 😔\n"+
+"Par mammi ki tarah tum bhi bina matlab ke pyar karti ho ❤️\n"+
+"Chahe main jaisa bhi rahu 🫶\n\n"+
+"Thank you for being my everything 💕";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
+</p>
+  <!-- Project -->
+  <script src="main.js"></script>
+</body>
+</html>
